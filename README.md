@@ -7,10 +7,23 @@
 - Docker 20.10+
 - Docker Compose 2.0+
 
-## 🚀 Быстрый старт
+## 🚀 Быстрый старт и запуск
 
 ### 1. Клонирование репозитория
 
 ```bash
 git clone https://github.com/your-username/effective-mobile-devops.git
 cd effective-mobile-devops
+```
+
+### 2. Запуск приложения
+
+```bash
+docker compose up -d
+```
+
+### 3. Проверка работоспособности
+
+```bash
+curl http://localhost
+```
