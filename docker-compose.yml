@@ -1,0 +1,51 @@
+version: "3.8"
+
+services:
+  # ===== Backend Service =====
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: effective-backend
+    image: effective-backend:latest
+
+    expose:
+      - "8080"
+
+    networks:
+      - effective-network
+
+    restart: unless-stopped
+
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+        reservations:
+          cpus: "0.1"
+          memory: 128M
+
+  # ===== Nginx Service =====
+  nginx:
+    image: nginx:1.25-alpine
+    container_name: effective-nginx
+    ports:
+      - "${NGINX_PORT:-80}:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - effective-network
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+# ===== Сети =====
+networks:
+  effective-network:
+    name: effective-network
+    driver: bridge
+    internal: false
+    ipam:
+      config:
+        - subnet: 172.25.0.0/24
